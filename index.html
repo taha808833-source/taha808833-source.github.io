@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark" data-accent="emerald">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طاها | طراح وب‌اپلیکیشن و خالق تجربه‌های دیجیتال</title>
+
+    <!-- فونت فارسی وزیرمتن -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ==================== ۱. متغیرهای تم و رنگ تاکیدی (Accent System) ==================== */
+        :root,
+        [data-theme="dark"] {
+            --bg-page: #07080B;
+            --bg-card: #101218;
+            --bg-elevated: #171A23;
+            --bg-glass: rgba(13, 15, 21, 0.82);
+            --text-main: #F4F5F7;
+            --text-muted: #9499A6;
+            --border-soft: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(255, 255, 255, 0.16);
+            --shadow-card: 0 24px 50px -20px rgba(0, 0, 0, 0.75);
+            --grid-line: rgba(255, 255, 255, 0.025);
+        }
+
+        [data-theme="light"] {
+            --bg-page: #F6F7F9;
+            --bg-card: #FFFFFF;
+            --bg-elevated: #ECEEF2;
+            --bg-glass: rgba(255, 255, 255, 0.86);
+            --text-main: #111318;
+            --text-muted: #5C6270;
+            --border-soft: rgba(17, 19, 24, 0.09);
+            --border-hover: rgba(17, 19, 24, 0.18);
+            --shadow-card: 0 18px 40px -18px rgba(17, 19, 24, 0.10);
+            --grid-line: rgba(17, 19, 24, 0.03);
+        }
+
+        /* رنگ‌های تاکیدی قابل تعویض */
+        [data-accent="emerald"] {
+            --accent: #10B981;
+            --accent-light: #34D399;
+            --accent-soft: rgba(16, 185, 129, 0.14);
+            --accent-border: rgba(16, 185, 129, 0.38);
+            --accent-glow: rgba(16, 185, 129, 0.18);
+            --accent-ink: #051A12;
+        }
+        [data-accent="blue"] {
+            --accent: #3B82F6;
+            --accent-light: #60A5FA;
+            --accent-soft: rgba(59, 130, 246, 0.14);
+            --accent-border: rgba(59, 130, 246, 0.40);
+            --accent-glow: rgba(59, 130, 246, 0.18);
+            --accent-ink: #FFFFFF;
+        }
+        [data-accent="orange"] {
+            --accent: #F97316;
+            --accent-light: #FB923C;
+            --accent-soft: rgba(249, 115, 22, 0.14);
+            --accent-border: rgba(249, 115, 22, 0.40);
+            --accent-glow: rgba(249, 115, 22, 0.18);
+            --accent-ink: #1A0B02;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            font-family: 'Vazirmatn', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.35s ease, color 0.35s ease;
+            background-image:
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        /* کلاس‌های کمکی متصل به متغیرها */
+        .bg-page { background-color: var(--bg-page); }
+        .bg-card { background-color: var(--bg-card); }
+        .bg-elevated { background-color: var(--bg-elevated); }
+        .bg-glass { background-color: var(--bg-glass); }
+        .text-main { color: var(--text-main); }
+        .text-muted { color: var(--text-muted); }
+        .text-accent { color: var(--accent); }
+        .bg-accent-soft { background-color: var(--accent-soft); }
+        .border-soft { border-color: var(--border-soft); }
+        .border-accent { border-color: var(--accent-border); }
+        .shadow-card { box-shadow: var(--shadow-card); }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: var(--accent-ink);
+        }
+
+        /* افکت‌ها و انیمیشن‌ها */
+        .spring-btn {
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.2s ease,
+                        border-color 0.2s ease,
+                        color 0.2s ease,
+                        box-shadow 0.25s ease;
+        }
+        .spring-btn:active { transform: scale(0.95); }
+
+        .bento-card {
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.28s ease,
+                        box-shadow 0.32s ease;
+        }
+        .bento-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-border);
+            box-shadow: 0 24px 48px -20px var(--accent-glow);
+        }
+
+        /* نورپردازی لطیف بالای صفحه */
+        .ambient-glow {
+            background: radial-gradient(circle at 50% 0%, var(--accent-glow), transparent 62%);
+            transition: background 0.4s ease;
+        }
+
+        /* مودال جزئیات پروژه */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        .modal-backdrop.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-panel {
+            transform: translateY(24px) scale(0.97);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .modal-backdrop.is-open .modal-panel {
+            transform: translateY(0) scale(1);
+        }
+
+        /* نوتیفیکیشن شناور (Toast) */
+        #toast {
+            transform: translate(-50%, 150%);
+            opacity: 0;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+        }
+        #toast.is-shown {
+            transform: translate(-50%, 0);
+            opacity: 1;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="selection:bg-[var(--accent)] selection:text-[var(--accent-ink)]">
+
+    <!-- هاله نور ملایم پس‌زمینه -->
+    <div class="ambient-glow fixed inset-x-0 top-0 h-[520px] pointer-events-none z-0"></div>
+
+    <!-- ==================== ۱. نوار ناوبری شیشه‌ای شناور بالا ==================== -->
+    <div class="fixed top-3 sm:top-4 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none">
+        <header class="max-w-5xl mx-auto pointer-events-auto bg-glass backdrop-blur-xl border border-soft rounded-full px-3.5 sm:px-5 py-2 shadow-card flex items-center justify-between gap-2">
+            <!-- برند -->
+            <a href="#top" class="flex items-center gap-2.5 shrink-0">
+                <span class="w-8 h-8 rounded-full btn-accent flex items-center justify-center font-black text-sm shadow-sm">ط</span>
+                <div class="flex items-baseline gap-1.5">
+                    <span class="text-sm sm:text-base font-black text-main tracking-tight">طاها</span>
+                    <span class="text-[10px] font-bold tracking-widest text-muted uppercase hidden sm:inline" dir="ltr">TAHA.DEV</span>
+                </div>
+            </a>
+
+            <!-- لینک‌های دسکتاپ -->
+            <nav class="hidden md:flex items-center gap-1 text-xs font-bold text-muted">
+                <a href="#projects" class="px-3.5 py-2 rounded-full hover:text-main hover:bg-elevated transition-colors">نمونه‌کارها</a>
+                <a href="#skills" class="px-3.5 py-2 rounded-full hover:text-main hover:bg-elevated transition-colors">درباره من و مهارت‌ها</a>
+                <a href="#contact" class="px-3.5 py-2 rounded-full hover:text-main hover:bg-elevated transition-colors">ارتباط با من</a>
+            </nav>
+
+            <!-- کنترلر UI: انتخاب رنگ تاکیدی + تم تاریک/روشن -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- سوییچ رنگ تاکیدی -->
+                <div class="flex items-center gap-1.5 rounded-full bg-elevated border border-soft px-2 py-1.5" title="تغییر رنگ تاکیدی">
+                    <button type="button" onclick="setAccent('emerald')" data-acc="emerald" aria-label="زمردی"
+                        class="acc-dot w-3.5 h-3.5 rounded-full bg-[#10B981] cursor-pointer transition-transform"></button>
+                    <button type="button" onclick="setAccent('blue')" data-acc="blue" aria-label="آبی الکتریک"
+                        class="acc-dot w-3.5 h-3.5 rounded-full bg-[#3B82F6] cursor-pointer transition-transform"></button>
+                    <button type="button" onclick="setAccent('orange')" data-acc="orange" aria-label="نارنجی سینمایی"
+                        class="acc-dot w-3.5 h-3.5 rounded-full bg-[#F97316] cursor-pointer transition-transform"></button>
+                </div>
+
+                <!-- سوییچ تم تاریک / روشن -->
+                <button id="themeToggle" type="button" aria-label="تغییر تم" title="حالت تاریک / روشن"
+                    class="spring-btn w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-elevated border border-soft hover:border-accent text-main flex items-center justify-center cursor-pointer">
+                    <svg id="iconSun" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+                    </svg>
+                    <svg id="iconMoon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+    </div>
+
+    <main id="top" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-28 sm:pt-36 pb-28 md:pb-16 space-y-20 sm:space-y-28">
+
+        <!-- ==================== ۲. بخش معرفی (Hero Section) ==================== -->
+        <section class="text-center space-y-6 sm:space-y-7 max-w-3xl mx-auto">
+            <!-- نشان وضعیت زنده -->
+            <div class="inline-flex items-center gap-2.5 rounded-full bg-card border border-soft px-4 py-1.5 text-xs font-bold text-main shadow-card">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </span>
+                <span>آماده همکاری و پروژه‌های جدید</span>
+            </div>
+
+            <!-- تیتر اصلی -->
+            <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-black text-main leading-[1.2] tracking-tight">
+                طاها — طراح <span class="text-accent">وب‌اپلیکیشن</span>
+                <br class="hidden sm:block">
+                و خالق تجربه‌های دیجیتال
+            </h1>
+
+            <!-- توضیح کوتاه و حرفه‌ای -->
+            <p class="text-sm sm:text-base lg:text-lg text-muted leading-relaxed max-w-2xl mx-auto">
+                وب‌سایت‌های مدرن، اپلیکیشن‌های تحت وب تعاملی و محتوای دیجیتال هوشمند می‌سازم؛ با تمرکز بر رابط کاربری تمیز، سرعت بالا و تجربه‌ای روان در موبایل و دسکتاپ.
+            </p>
+
+            <!-- دو دکمه اصلی -->
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <a href="#projects"
+                   class="spring-btn inline-flex items-center gap-2 rounded-full btn-accent text-xs sm:text-sm font-black px-7 py-3.5 shadow-lg">
+                    <span>مشاهده نمونه‌کارها</span>
+                    <span>↓</span>
+                </a>
+                <a href="#contact"
+                   class="spring-btn inline-flex items-center gap-2 rounded-full bg-card border border-soft hover:border-accent text-main text-xs sm:text-sm font-bold px-7 py-3.5">
+                    <span>ارتباط با من</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ==================== ۳. بخش نمونه‌کارها (Projects Showcase) ==================== -->
+        <section id="projects" class="space-y-7 scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="inline-block rounded-full bg-accent-soft text-accent text-xs font-bold px-3.5 py-1 mb-2">پروژه‌های منتخب</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-main">نمونه‌کارهای زنده</h2>
+                </div>
+
+                <!-- فیلتر دسته‌بندی -->
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                    <button type="button" onclick="filterProjects('all')" data-filter="all"
+                        class="filter-btn spring-btn shrink-0 rounded-full px-4 py-2 text-xs font-bold btn-accent cursor-pointer">همه</button>
+                    <button type="button" onclick="filterProjects('webapp')" data-filter="webapp"
+                        class="filter-btn spring-btn shrink-0 rounded-full px-4 py-2 text-xs font-semibold bg-card border border-soft text-muted hover:text-main cursor-pointer">وب‌اپلیکیشن</button>
+                    <button type="button" onclick="filterProjects('store')" data-filter="store"
+                        class="filter-btn spring-btn shrink-0 rounded-full px-4 py-2 text-xs font-semibold bg-card border border-soft text-muted hover:text-main cursor-pointer">فروشگاه</button>
+                    <button type="button" onclick="filterProjects('tool')" data-filter="tool"
+                        class="filter-btn spring-btn shrink-0 rounded-full px-4 py-2 text-xs font-semibold bg-card border border-soft text-muted hover:text-main cursor-pointer">ابزار</button>
+                </div>
+            </div>
+
+            <!-- گرید کارت‌های پروژه -->
+            <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </section>
+
+        <!-- ==================== ۴. بخش درباره من و مهارت‌ها (Bento Grid) ==================== -->
+        <section id="skills" class="space-y-7 scroll-mt-24">
+            <div>
+                <span class="inline-block rounded-full bg-accent-soft text-accent text-xs font-bold px-3.5 py-1 mb-2">تخصص و ابزارها</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-main">درباره من و مهارت‌ها</h2>
+            </div>
+
+            <!-- ساختار Bento Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+
+                <!-- کارت بزرگ: درباره من -->
+                <div class="bento-card md:col-span-7 rounded-[24px] bg-card border border-soft p-6 shadow-card flex flex-col justify-between gap-5">
+                    <div class="space-y-3">
+                        <div class="w-10 h-10 rounded-2xl bg-accent-soft text-accent flex items-center justify-center text-lg font-black">✦</div>
+                        <h3 class="text-lg font-black text-main">نگاه مهندسی در کنار سلیقه بصری</h3>
+                        <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                            من طاها هستم؛ علاقه‌مند به ساخت محصولات تحت وبِ سریع، مدرن و بدون شلوغی اضافه. از طراحی رابط کاربری و کدنویسی فرانت‌اند تا مهندسی پرامپت، تولید محتوای ویدیویی و انتشار روی سرور و گیت‌هاب، تمام مراحل تبدیل ایده به محصول واقعی را اجرا می‌کنم.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-2 border-t border-soft text-[11px] font-bold text-muted">
+                        <span class="rounded-full bg-elevated px-3 py-1">طراحی Mobile-First</span>
+                        <span class="rounded-full bg-elevated px-3 py-1">رابط کاربری مدرن</span>
+                        <span class="rounded-full bg-elevated px-3 py-1">تولید محتوای خلاقانه</span>
+                    </div>
+                </div>
+
+                <!-- کارت: زیرساخت و انتشار -->
+                <div class="bento-card md:col-span-5 rounded-[24px] bg-card border border-soft p-6 shadow-card flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="w-10 h-10 rounded-2xl bg-accent-soft text-accent flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-base font-black text-main">زیرساخت و انتشار</h3>
+                        <p class="text-xs text-muted">مدیریت کد، راه‌اندازی سایت و انتشار سریع روی سرویس‌های ابری و هاست.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="rounded-xl bg-elevated border border-soft px-3 py-1.5 text-xs font-bold text-main" dir="ltr">Git & GitHub Pages</span>
+                        <span class="rounded-xl bg-elevated border border-soft px-3 py-1.5 text-xs font-bold text-main">وردپرس (WordPress)</span>
+                        <span class="rounded-xl bg-elevated border border-soft px-3 py-1.5 text-xs font-bold text-main">مدیریت هاست و SSL</span>
+                    </div>
+                </div>
+
+                <!-- کارت: توسعه فرانت‌اند -->
+                <div class="bento-card md:col-span-6 rounded-[24px] bg-card border border-soft p-6 shadow-card space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-accent-soft text-accent flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-black text-main">توسعه فرانت‌اند</h3>
+                            <p class="text-[11px] text-muted">کدنویسی تمیز و تعاملی</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="rounded-xl bg-elevated border border-soft px-3 py-1.5 text-xs font-bold text-main" dir="ltr">HTML5</span>
+                        <span class="rounded-xl bg-elevated border border-soft px-3 py-1.5 text-xs font-bold text-main" dir="ltr">CSS3</span>
+                        <span class="rounded-xl bg-elevated border border-soft px-3 py-1.5 text-xs font-bold text-main" dir="ltr">Tailwind CSS</span>
+                        <span class="rounded-xl bg-elevated border border-soft px-3 py-1.5 text-xs font-bold text-main" dir="ltr">JavaScript (ES6+)</span>
+                        <span class="rounded-xl bg-elevated border border-soft px-3 py-1.5 text-xs font-bold text-main">طراحی ریسپانسیو</span>
+                        <span class="rounded-xl bg-elevated border border-soft px-3 py-1.5 text-xs font-bold text-main" dir="ltr">UI / UX</span>
+                    </div>
+                </div>
+
+                <!-- کارت: هوش مصنوعی و تولید محتوا -->
+                <div class="bento-card md:col-span-6 rounded-[24px] bg-card border border-soft p-6 shadow-card space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-accent-soft text-accent flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-black text-main">هوش مصنوعی و تولید محتوا</h3>
+                            <p class="text-[11px] text-muted">خلاقیت بصری و ابزارهای نسل جدید</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="rounded-xl bg-elevated border border-soft px-3 py-1.5 text-xs font-bold text-main">مهندسی پرامپت (Prompt Engineering)</span>
+                        <span class="rounded-xl bg-elevated border border-soft px-3 py-1.5 text-xs font-bold text-main">ابزارهای هوش مصنوعی</span>
+                        <span class="rounded-xl bg-elevated border border-soft px-3 py-1.5 text-xs font-bold text-main">طراحی گرافیک دیجیتال</span>
+                        <span class="rounded-xl bg-elevated border border-soft px-3 py-1.5 text-xs font-bold text-main">تدوین ویدیو</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== ۵. بخش ارتباط با من (Contact & Socials) ==================== -->
+        <section id="contact" class="space-y-7 scroll-mt-24">
+            <div>
+                <span class="inline-block rounded-full bg-accent-soft text-accent text-xs font-bold px-3.5 py-1 mb-2">شروع همکاری</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-main">ارتباط با من</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- ستون شبکه‌های اجتماعی و کپی سریع -->
+                <div class="lg:col-span-5 space-y-3.5">
+                    <!-- کارت گیت‌هاب -->
+                    <div class="bento-card rounded-[22px] bg-card border border-soft p-4 shadow-card flex items-center justify-between gap-3">
+                        <a href="https://github.com/taha808833-source" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 min-w-0 flex-1">
+                            <span class="w-11 h-11 rounded-2xl bg-elevated border border-soft text-main flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                                </svg>
+                            </span>
+                            <div class="min-w-0">
+                                <div class="text-xs font-black text-main">گیت‌هاب (GitHub)</div>
+                                <div class="text-[11px] text-muted truncate" dir="ltr">taha808833-source</div>
+                            </div>
+                        </a>
+                        <button type="button" onclick="copyText('https://github.com/taha808833-source', 'لینک گیت‌هاب کپی شد')"
+                            class="spring-btn shrink-0 rounded-xl bg-elevated hover:bg-accent-soft hover:text-accent border border-soft text-muted text-[11px] font-bold px-3 py-2 cursor-pointer">
+                            کپی
+                        </button>
+                    </div>
+
+                    <!-- کارت اینستاگرام -->
+                    <div class="bento-card rounded-[22px] bg-card border border-soft p-4 shadow-card flex items-center justify-between gap-3">
+                        <a href="https://instagram.com/TahaTech" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 min-w-0 flex-1">
+                            <span class="w-11 h-11 rounded-2xl bg-elevated border border-soft text-main flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>
+                                </svg>
+                            </span>
+                            <div class="min-w-0">
+                                <div class="text-xs font-black text-main">اینستاگرام (Instagram)</div>
+                                <div class="text-[11px] text-muted truncate" dir="ltr">@TahaTech</div>
+                            </div>
+                        </a>
+                        <button type="button" onclick="copyText('@TahaTech', 'آیدی اینستاگرام کپی شد')"
+                            class="spring-btn shrink-0 rounded-xl bg-elevated hover:bg-accent-soft hover:text-accent border border-soft text-muted text-[11px] font-bold px-3 py-2 cursor-pointer">
+                            کپی
+                        </button>
+                    </div>
+
+                    <!-- کارت کپی لینک پورتفولیو -->
+                    <div class="bento-card rounded-[22px] bg-card border border-soft p-4 shadow-card flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-11 h-11 rounded-2xl bg-accent-soft text-accent flex items-center justify-center shrink-0 text-base">🔗</span>
+                            <div class="min-w-0">
+                                <div class="text-xs font-black text-main">اشتراک‌گذاری پورتفولیو</div>
+                                <div class="text-[11px] text-muted truncate">کپی سریع آدرس همین صفحه</div>
+                            </div>
+                        </div>
+                        <button type="button" onclick="copyPortfolioUrl()"
+                            class="spring-btn shrink-0 rounded-xl btn-accent text-[11px] font-black px-3.5 py-2 cursor-pointer">
+                            کپی لینک
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ستون فرم سریع ارسال پیام -->
+                <form id="contactForm" onsubmit="handleContactSubmit(event)"
+                      class="lg:col-span-7 rounded-[24px] bg-card border border-soft p-5 sm:p-6 shadow-card space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label for="cName" class="block text-xs font-bold text-muted mb-1.5">نام شما</label>
+                            <input id="cName" type="text" required placeholder="مثلاً: علی رضایی"
+                                class="w-full rounded-2xl bg-elevated border border-transparent focus:border-accent px-4 py-3 text-xs sm:text-sm text-main placeholder:text-muted/60 focus:outline-none transition-colors">
+                        </div>
+                        <div>
+                            <label for="cContact" class="block text-xs font-bold text-muted mb-1.5">ایمیل یا آیدی تلگرام/اینستاگرام</label>
+                            <input id="cContact" type="text" required placeholder="example@mail.com" dir="ltr"
+                                class="w-full rounded-2xl bg-elevated border border-transparent focus:border-accent px-4 py-3 text-xs sm:text-sm text-main placeholder:text-muted/60 focus:outline-none transition-colors">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="cMsg" class="block text-xs font-bold text-muted mb-1.5">پیام یا جزئیات پروژه</label>
+                        <textarea id="cMsg" rows="3" required placeholder="درباره ایده یا پروژه‌ای که در ذهن دارید بنویسید..."
+                            class="w-full rounded-2xl bg-elevated border border-transparent focus:border-accent px-4 py-3 text-xs sm:text-sm text-main placeholder:text-muted/60 focus:outline-none resize-none transition-colors"></textarea>
+                    </div>
+                    <button type="submit"
+                        class="spring-btn w-full rounded-full btn-accent text-xs sm:text-sm font-black py-3.5 cursor-pointer shadow-md">
+                        ارسال پیام ←
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- فوتر مینیمال -->
+        <footer class="pt-6 border-t border-soft flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
+            <div>ساخته‌شده با دقت توسط <strong class="text-main">طاها</strong> • ۱۴۰۵</div>
+            <button type="button" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="text-accent font-bold cursor-pointer">بازگشت به بالا ↑</button>
+        </footer>
+    </main>
+
+    <!-- ==================== ۶. نوار ناوبری سریع موبایل (Floating Bottom Nav) ==================== -->
+    <nav class="md:hidden fixed bottom-3 inset-x-4 z-40 rounded-full bg-glass backdrop-blur-xl border border-soft shadow-card px-2 py-1.5 grid grid-cols-4 gap-1 text-[10px] font-bold">
+        <a href="#top" class="flex flex-col items-center justify-center py-1.5 rounded-full text-muted hover:text-accent">
+            <span class="text-sm leading-none mb-0.5">⌂</span><span>خانه</span>
+        </a>
+        <a href="#projects" class="flex flex-col items-center justify-center py-1.5 rounded-full text-muted hover:text-accent">
+            <span class="text-sm leading-none mb-0.5">◈</span><span>نمونه‌کارها</span>
+        </a>
+        <a href="#skills" class="flex flex-col items-center justify-center py-1.5 rounded-full text-muted hover:text-accent">
+            <span class="text-sm leading-none mb-0.5">✦</span><span>مهارت‌ها</span>
+        </a>
+        <a href="#contact" class="flex flex-col items-center justify-center py-1.5 rounded-full text-muted hover:text-accent">
+            <span class="text-sm leading-none mb-0.5">✉</span><span>ارتباط</span>
+        </a>
+    </nav>
+
+    <!-- ==================== ۷. مودال شیشه‌ای جزئیات پروژه ==================== -->
+    <div id="projectModal" class="modal-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4">
+        <div onclick="closeProjectModal()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+
+        <div class="modal-panel relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-t-[28px] sm:rounded-[28px] bg-card border border-soft shadow-card p-6 space-y-5">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <span id="pmCategory" class="inline-block rounded-full bg-accent-soft text-accent text-[11px] font-bold px-3 py-0.5 mb-2"></span>
+                    <h3 id="pmTitle" class="text-xl font-black text-main"></h3>
+                    <p id="pmSubtitle" class="text-xs text-muted mt-1"></p>
+                </div>
+                <button type="button" onclick="closeProjectModal()" aria-label="بستن"
+                    class="spring-btn w-9 h-9 rounded-full bg-elevated border border-soft text-main flex items-center justify-center shrink-0 cursor-pointer">✕</button>
+            </div>
+
+            <p id="pmDesc" class="text-xs sm:text-sm text-muted leading-relaxed"></p>
+
+            <div class="space-y-2">
+                <div class="text-xs font-black text-main">ویژگی‌های کلیدی:</div>
+                <ul id="pmFeatures" class="space-y-1.5 text-xs text-muted"></ul>
+            </div>
+
+            <div class="space-y-2">
+                <div class="text-xs font-black text-main">تکنولوژی‌ها:</div>
+                <div id="pmTags" class="flex flex-wrap gap-1.5" dir="ltr"></div>
+            </div>
+
+            <div class="pt-3 border-t border-soft flex items-center gap-2.5">
+                <a id="pmLiveBtn" href="#" target="_blank" rel="noopener noreferrer"
+                   class="spring-btn flex-1 text-center rounded-full btn-accent text-xs sm:text-sm font-black py-3">
+                    مشاهده زنده پروژه ↗
+                </a>
+                <button type="button" onclick="closeProjectModal()"
+                    class="spring-btn rounded-full bg-elevated border border-soft text-main text-xs font-bold px-5 py-3 cursor-pointer">
+                    بستن
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نوتیفیکیشن شناور (Toast) -->
+    <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 z-[60] rounded-full px-5 py-3 text-xs font-bold shadow-card flex items-center gap-2 whitespace-nowrap"
+         style="background-color: var(--text-main); color: var(--bg-page);">
+        <span class="text-accent">✦</span>
+        <span id="toastMsg"></span>
+    </div>
+
+    <!-- ==================== ۸. منطق جاوااسکریپت ==================== -->
+    <script>
+        /* داده‌های پروژه‌ها */
+        const PROJECTS = [
+            {
+                id: 'sekans',
+                title: 'سکانس (Sekans)',
+                subtitle: 'باشگاه سینمای مستقل و رزرو بلیط اکران نیمه‌شب',
+                category: 'webapp',
+                categoryLabel: 'وب‌اپلیکیشن',
+                badge: 'آنلاین و فعال',
+                badgeType: 'live',
+                url: 'https://taha808833-source.github.io/sekans/',
+                gradient: 'from-rose-500/20 via-orange-500/10 to-transparent',
+                icon: '🎬',
+                shortDesc: 'تجربه سینمایی تاریک برای رزرو صندلی، کشف فیلم‌های کلاسیک با پیشنهاد شانسی و صدور بلیط دیجیتال.',
+                fullDesc: '«سکانس» یک وب‌اپلیکیشن کامل رزرو بلیط سینما با هویت بصری تیره و مینیمال است. کاربر می‌تواند فیلم‌های اکران نیمه‌شب را بررسی کند، صندلی دلخواهش را روی نقشه تعاملی سالن انتخاب کند و بلیط دیجیتال اختصاصی بگیرد.',
+                features: [
+                    'نقشه تعاملی انتخاب صندلی با محاسبه لحظه‌ای قیمت',
+                    'سیستم پیشنهاد شانسی فیلم برای انتخاب سریع',
+                    'صدور بلیط دیجیتال اختصاصی و افکت‌های صوتی محیطی',
+                    'طراحی سینمایی تاریک و کاملاً بهینه برای موبایل'
+                ],
+                tags: ['HTML5', 'Tailwind CSS', 'JavaScript', 'UI/UX']
+            },
+            {
+                id: 'nova-home',
+                title: 'نُوا هوم (NOVA HOME)',
+                subtitle: 'فروشگاه هوشمند لوازم خانگی مدرن و لوکس',
+                category: 'store',
+                categoryLabel: 'فروشگاه',
+                badge: 'آنلاین و فعال',
+                badgeType: 'live',
+                url: 'https://taha808833-source.github.io/nova-home/',
+                gradient: 'from-amber-500/20 via-yellow-500/10 to-transparent',
+                icon: '✦',
+                shortDesc: 'فروشگاه مدرن با استودیوی ابزارهای هوشمند شامل چک‌کننده ابعاد کابینت، پکیج‌ساز و گارانتی دیجیتال.',
+                fullDesc: '«نُوا هوم» فراتر از یک فروشگاه اینترنتی ساده است؛ علاوه بر سبد خرید و فیلترهای پیشرفته، یک استودیوی کامل از ابزارهای مهندسی خرید را برای انتخاب دقیق لوازم خانگی در اختیار کاربر قرار می‌دهد.',
+                features: [
+                    'چک‌کننده ابعاد کابینت (Fit Checker) برای بررسی جا شدن دستگاه',
+                    'پکیج‌ساز هوشمند ۳ عددی با اعمال خودکار ۱۲٪ تخفیف',
+                    'شبیه‌ساز بصری سطح صدا (dB) و ماشین‌حساب صرفه‌جویی برق و آب',
+                    'صدور و دانلود کارت گارانتی دیجیتال (PNG) و رهگیری ارسال VIP'
+                ],
+                tags: ['HTML5', 'Tailwind CSS', 'JavaScript', 'Canvas PNG', 'LocalStorage']
+            },
+            {
+                id: 'tactiq',
+                title: 'تاکتیک پرو (TACTIQ PRO)',
+                subtitle: 'تخته‌تاکتیک و استودیوی آنالیز فوتبالی',
+                category: 'tool',
+                categoryLabel: 'ابزار',
+                badge: 'نسخه آزمایشی / در حال توسعه',
+                badgeType: 'beta',
+                url: 'https://taha808833-source.github.io/tactiq/',
+                gradient: 'from-emerald-500/20 via-cyan-500/10 to-transparent',
+                icon: '⚽',
+                shortDesc: 'ابزار تحت وب با طراحی اپلیکیشنی برای چیدمان ترکیب، انیمیشن فریم‌به‌فریم و آنالیز تلویزیونی.',
+                fullDesc: '«تاکتیک پرو» یک استودیوی تخته‌تاکتیک روی بوم High-DPI Canvas است که با هدف تحلیل مسابقات فوتبال، چیدمان سیستم‌های مختلف و ساخت انیمیشن‌های تاکتیکی طراحی شده است.',
+                features: [
+                    'چیدمان ترکیب تیم‌ها و جابه‌جایی لمسی مهره‌های پیراهنی',
+                    'تایم‌لاین انیمیشن فریم‌به‌فریم برای شبیه‌سازی حرکت تیمی',
+                    'ابزارهای آنالیز تلویزیونی (نیم‌فضاها، خط آفساید و نورپردازی)',
+                    'خروجی تصویر PNG و استوری‌بورد برای شبکه‌های اجتماعی'
+                ],
+                tags: ['HTML5 Canvas', 'JavaScript', 'Tailwind CSS', 'App UI']
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        /* رندر کارت‌های نمونه‌کار */
+        function renderProjects() {
+            const grid = document.getElementById('projectsGrid');
+            const list = currentFilter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === currentFilter);
+
+            let html = list.map(p => `
+                <article class="bento-card rounded-[24px] bg-card border border-soft overflow-hidden shadow-card flex flex-col justify-between">
+                    <div>
+                        <!-- هدر گرافیکی کارت -->
+                        <div class="relative h-36 bg-gradient-to-br ${p.gradient} bg-elevated/60 p-5 flex flex-col justify-between border-b border-soft">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="w-10 h-10 rounded-2xl bg-card/90 border border-soft flex items-center justify-center text-lg shadow-sm">${p.icon}</span>
+                                <span class="rounded-full px-3 py-1 text-[10px] font-bold border ${
+                                    p.badgeType === 'beta'
+                                        ? 'bg-amber-500/15 text-amber-400 border-amber-500/30'
+                                        : 'bg-accent-soft text-accent border-accent'
+                                }">
+                                    ${p.badge}
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold text-muted">${p.categoryLabel}</span>
+                                <span class="text-[10px] font-bold text-muted/80" dir="ltr">${p.tags.slice(0, 2).join(' • ')}</span>
+                            </div>
+                        </div>
+
+                        <!-- بدنه کارت -->
+                        <div class="p-5 space-y-2.5">
+                            <h3 class="text-lg font-black text-main">${p.title}</h3>
+                            <p class="text-xs font-bold text-accent">${p.subtitle}</p>
+                            <p class="text-xs text-muted leading-relaxed">${p.shortDesc}</p>
+                        </div>
+                    </div>
+
+                    <!-- دکمه‌های اقدام -->
+                    <div class="px-5 pb-5 pt-3 border-t border-soft flex items-center gap-2.5">
+                        <a href="${p.url}" target="_blank" rel="noopener noreferrer"
+                           class="spring-btn flex-1 text-center rounded-full btn-accent text-xs font-black py-2.5">
+                            مشاهده زنده ↗
+                        </a>
+                        <button type="button" onclick="openProjectModal('${p.id}')"
+                            class="spring-btn rounded-full bg-elevated border border-soft hover:border-accent text-main text-xs font-bold px-4 py-2.5 cursor-pointer">
+                            جزئیات پروژه
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+
+            /* کارت شیک «پروژه بعدی...» در حالت همه */
+            if (currentFilter === 'all') {
+                html += `
+                    <article class="bento-card rounded-[24px] bg-card/70 border border-dashed border-soft hover:border-accent p-6 flex flex-col items-center justify-center text-center space-y-3 min-h-[280px]">
+                        <div class="w-12 h-12 rounded-2xl bg-accent-soft text-accent flex items-center justify-center text-xl font-black">+</div>
+                        <h3 class="text-base font-black text-main">پروژه بعدی در راه است...</h3>
+                        <p class="text-xs text-muted max-w-xs leading-relaxed">
+                            یک بازی تحت وبِ تعاملی و اپلیکیشن جدید در حال طراحی و توسعه است و به‌زودی به این کلکسیون اضافه می‌شود.
+                        </p>
+                        <span class="rounded-full bg-elevated border border-soft px-3.5 py-1 text-[11px] font-bold text-muted">به‌زودی</span>
+                    </article>
+                `;
+            }
+
+            grid.innerHTML = html;
+        }
+
+        function filterProjects(cat) {
+            currentFilter = cat;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const on = btn.dataset.filter === cat;
+                btn.classList.toggle('btn-accent', on);
+                btn.classList.toggle('font-bold', on);
+                btn.classList.toggle('bg-card', !on);
+                btn.classList.toggle('border', !on);
+                btn.classList.toggle('border-soft', !on);
+                btn.classList.toggle('text-muted', !on);
+            });
+            renderProjects();
+        }
+
+        /* مودال جزئیات پروژه */
+        function openProjectModal(id) {
+            const p = PROJECTS.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('pmCategory').textContent = `${p.categoryLabel} • ${p.badge}`;
+            document.getElementById('pmTitle').textContent = p.title;
+            document.getElementById('pmSubtitle').textContent = p.subtitle;
+            document.getElementById('pmDesc').textContent = p.fullDesc;
+            document.getElementById('pmFeatures').innerHTML = p.features.map(f => `<li class="flex items-start gap-2"><span class="text-accent font-black">✓</span><span>${f}</span></li>`).join('');
+            document.getElementById('pmTags').innerHTML = p.tags.map(t => `<span class="rounded-lg bg-elevated border border-soft px-2.5 py-1 text-[11px] font-bold text-main">${t}</span>`).join('');
+            document.getElementById('pmLiveBtn').href = p.url;
+
+            document.getElementById('projectModal').classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModal').classList.remove('is-open');
+            document.body.style.overflow = '';
+        }
+
+        /* تغییر تم تاریک/روشن و رنگ تاکیدی */
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            try { localStorage.setItem('taha_portfolio_theme', theme); } catch {}
+            const isDark = theme === 'dark';
+            document.getElementById('iconSun').classList.toggle('hidden', !isDark);
+            document.getElementById('iconMoon').classList.toggle('hidden', isDark);
+        }
+
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+            applyTheme(cur === 'dark' ? 'light' : 'dark');
+        });
+
+        function setAccent(acc) {
+            document.documentElement.setAttribute('data-accent', acc);
+            try { localStorage.setItem('taha_portfolio_accent', acc); } catch {}
+            document.querySelectorAll('.acc-dot').forEach(dot => {
+                const on = dot.dataset.acc === acc;
+                dot.classList.toggle('scale-125', on);
+                dot.classList.toggle('ring-2', on);
+                dot.classList.toggle('ring-white/70', on);
+                dot.classList.toggle('opacity-55', !on);
+            });
+        }
+
+        /* کپی امن در کلیپ‌بورد و Toast */
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            el.classList.add('is-shown');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('is-shown'), 2400);
+        }
+
+        function copyText(text, successMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch {
+                showToast('کپی انجام نشد');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function copyPortfolioUrl() {
+            const url = window.location.href.startsWith('http') ? window.location.href : 'https://taha808833-source.github.io/';
+            copyText(url, 'لینک پورتفولیو کپی شد');
+        }
+
+        /* فرم ارسال پیام */
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('cName').value.trim();
+            document.getElementById('contactForm').reset();
+            showToast(`ممنون ${name || 'دوست عزیز'}! پیام شما با موفقیت ثبت شد ✓`);
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeProjectModal();
+        });
+
+        /* راه‌اندازی اولیه */
+        applyTheme((() => { try { return localStorage.getItem('taha_portfolio_theme'); } catch { return null; } })() || 'dark');
+        setAccent((() => { try { return localStorage.getItem('taha_portfolio_accent'); } catch { return null; } })() || 'emerald');
+        renderProjects();
+    </script>
+</body>
+</html>
